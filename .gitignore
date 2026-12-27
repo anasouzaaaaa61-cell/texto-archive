@@ -1,0 +1,39 @@
+﻿# Binários / instaladores / builds
+Aplicativo/
+versoes/
+$PLUGINSDIR/
+$R0/
+Codigo-Electron/node_modules/
+Codigo-Electron/out/
+node_modules/
+
+# Executáveis e artefatos grandes
+*.exe
+*.dll
+*.asar
+*.pak
+*.bin
+*.dat
+*.7z
+*.zip
+*.rar
+
+# Backups e temporários
+*.bak
+*.bak-*
+*.orig
+*.tmp
+*.log
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Ambientes
+.venv/
+venv/
+__pycache__/
+*.pyc

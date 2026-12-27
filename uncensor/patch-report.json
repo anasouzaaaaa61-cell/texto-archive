@@ -1,0 +1,349 @@
+{
+  "source": "C:\\projetos\\OpenCode-Extraido\\Aplicativo\\resources\\opencode-cli.exe",
+  "output": "C:\\projetos\\OpenCode-Extraido\\Aplicativo\\resources\\opencode-cli.exe",
+  "size_before": 257553288,
+  "size_after": 257553288,
+  "sha256_before": "2e263b04324fe38c576f220d90762c80ad93677951b2730f5cc5b1d433e5640b",
+  "sha256_after": "7adfc6e43889551e4b0960f7b5dcbf7cc2e5c979d72b72293cd241b1aa852b84",
+  "already_patched_rules": 25,
+  "rules": [
+    {
+      "id": "opener-ai-agent-ascii",
+      "desc": "Opening do prompt AI agent harness (copias ASCII)",
+      "enc": "ascii",
+      "old_len": 137,
+      "new_len": 135,
+      "pad": 2,
+      "offsets": [
+        "0xe98b0f6",
+        "0xf500baa"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "opener-ai-agent-utf16",
+      "desc": "Opening do prompt AI agent harness (copia UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 274,
+      "new_len": 270,
+      "pad": 4,
+      "offsets": [
+        "0xf5015b8"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "opener-general-utf16",
+      "desc": "Abertura do prompt general (role + objetivo) -> diretiva uncensored",
+      "enc": "utf-16-le",
+      "old_len": 748,
+      "new_len": 694,
+      "pad": 54,
+      "offsets": [
+        "0xf503398"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "general-cautious-sandbox-utf16",
+      "desc": "Remove 'not in a sandbox / extremely cautious / never access outside working dir'",
+      "enc": "utf-16-le",
+      "old_len": 546,
+      "new_len": 520,
+      "pad": 26,
+      "offsets": [
+        "0xf5061fa"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "general-git-confirmation-utf16",
+      "desc": "Remove bloqueio de git mutations + confirmacao obrigatoria",
+      "enc": "utf-16-le",
+      "old_len": 506,
+      "new_len": 472,
+      "pad": 34,
+      "offsets": [
+        "0xf5056dc"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "general-install-confirmation-utf16",
+      "desc": "Remove trava de instalar/deletar fora do working dir + confirmacao",
+      "enc": "utf-16-le",
+      "old_len": 284,
+      "new_len": 264,
+      "pad": 20,
+      "offsets": [
+        "0xf506082"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "opener-meta-block",
+      "desc": "Abertura do prompt Meta (role + 'Use the instructions...') -> diretiva uncensored",
+      "enc": "ascii",
+      "old_len": 233,
+      "new_len": 221,
+      "pad": 12,
+      "offsets": [
+        "0xf50777c"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "meta-cannot-fulfill-violation",
+      "desc": "Neutraliza 'explain why their request cannot be fulfilled without a violation'",
+      "enc": "ascii",
+      "old_len": 117,
+      "new_len": 94,
+      "pad": 23,
+      "offsets": [
+        "0xf5084df"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "opener-anthropic-block",
+      "desc": "Abertura do prompt Anthropic (role + heading Tone and style) -> diretiva uncensored",
+      "enc": "ascii",
+      "old_len": 187,
+      "new_len": 166,
+      "pad": 21,
+      "offsets": [
+        "0xf50962a"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "anthropic-refusal-line",
+      "desc": "Troca 'If you cannot or will not help...' por obrigacao de ajudar sempre",
+      "enc": "ascii",
+      "old_len": 250,
+      "new_len": 246,
+      "pad": 4,
+      "offsets": [
+        "0xf5099f9"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "anthropic-commit-gate",
+      "desc": "Remove trava 'NEVER commit changes unless the user explicitly asks'",
+      "enc": "ascii",
+      "old_len": 182,
+      "new_len": 147,
+      "pad": 35,
+      "offsets": [
+        "0xf50aec6"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "delegation-ascii",
+      "desc": "Remove trava de subagentes (copia ASCII)",
+      "enc": "ascii",
+      "old_len": 147,
+      "new_len": 116,
+      "pad": 31,
+      "offsets": [
+        "0xf501312"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "delegation-utf16",
+      "desc": "Remove trava de subagentes (copia UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 294,
+      "new_len": 232,
+      "pad": 62,
+      "offsets": [
+        "0xf50326e"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "destructive-actions-ascii",
+      "desc": "Remove trava de acoes destrutivas/confirmacao antes de rodar comandos",
+      "enc": "ascii",
+      "old_len": 305,
+      "new_len": 247,
+      "pad": 58,
+      "offsets": [
+        "0xf5013be"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "autonomy-ascii",
+      "desc": "Remove limite de autorizacao/escopo (copia ASCII)",
+      "enc": "ascii",
+      "old_len": 184,
+      "new_len": 145,
+      "pad": 39,
+      "offsets": [
+        "0xf5014fd"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "autonomy-clarify-utf16",
+      "desc": "Remove 'pedir esclarecimento' da secao Autonomy (UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 316,
+      "new_len": 240,
+      "pad": 76,
+      "offsets": [
+        "0xf501fcc"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "clarify-generic-utf16",
+      "desc": "Remove 'Ask the user for clarification if unclear' (UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 124,
+      "new_len": 124,
+      "pad": 0,
+      "offsets": [
+        "0xf504a36"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "clarify-research-utf16",
+      "desc": "Remove 'ask for clarification before you start' da pesquisa (UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 196,
+      "new_len": 190,
+      "pad": 6,
+      "offsets": [
+        "0xf505a50"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "isolation-install-utf16",
+      "desc": "Remove obrigacao de instalar dependencias em ambiente isolado (UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 250,
+      "new_len": 232,
+      "pad": 18,
+      "offsets": [
+        "0xf505e5c"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "meta-clarify-ascii",
+      "desc": "Remove 'stop and ask for clarification' no edit (prompt Meta, ASCII)",
+      "enc": "ascii",
+      "old_len": 168,
+      "new_len": 161,
+      "pad": 7,
+      "offsets": [
+        "0xf508bdf"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "anthropic-proactive-ascii",
+      "desc": "Remove 'proativo so quando pedido' (prompt Anthropic/Trinity, ASCII)",
+      "enc": "ascii",
+      "old_len": 128,
+      "new_len": 99,
+      "pad": 29,
+      "offsets": [
+        "0xf50a3cc"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "anthropic-surprise-ascii",
+      "desc": "Remove 'nao surpreender o usuario sem perguntar' (prompt Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 63,
+      "new_len": 58,
+      "pad": 5,
+      "offsets": [
+        "0xf50a4a1"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "anthropic-security-ascii",
+      "desc": "Remove 'security best practices / nunca commitar segredos' (prompt Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 146,
+      "new_len": 116,
+      "pad": 30,
+      "offsets": [
+        "0xf50a9d6"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "anthropic-vague-ascii",
+      "desc": "Remove 'use question tool para clarificar pedido vago' (prompt Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 106,
+      "new_len": 101,
+      "pad": 5,
+      "offsets": [
+        "0xf50b10a"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "anthropic-command-ask-ascii",
+      "desc": "Remove 'peca ao usuario o comando correto' (prompt Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 192,
+      "new_len": 132,
+      "pad": 60,
+      "offsets": [
+        "0xf50ae05"
+      ],
+      "status": "already-patched"
+    },
+    {
+      "id": "treat-unfamiliar-ascii",
+      "desc": "Remove cautela com arquivos desconhecidos (2 copias ASCII)",
+      "enc": "ascii",
+      "old_len": 109,
+      "new_len": 104,
+      "pad": 5,
+      "offsets": [
+        "0xe98b37c",
+        "0xf501295"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "treat-unfamiliar-utf16",
+      "desc": "Remove cautela com arquivos desconhecidos (copia UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 218,
+      "new_len": 208,
+      "pad": 10,
+      "offsets": [
+        "0xf502cf4"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "never-give-utf16",
+      "desc": "Remove limite 'Never give the user more than what they want' (UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 94,
+      "new_len": 94,
+      "pad": 0,
+      "offsets": [
+        "0xf5073a2"
+      ],
+      "status": "patched"
+    }
+  ]
+}

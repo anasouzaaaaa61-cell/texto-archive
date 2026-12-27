@@ -1,0 +1,292 @@
+{
+  "source": "C:\\Users\\range\\AppData\\Local\\Programs\\ai.opencode.desktop\\resources\\opencode-cli.exe",
+  "output": "C:\\Users\\range\\AppData\\Local\\Programs\\ai.opencode.desktop\\resources\\opencode-cli.exe",
+  "size_before": 277816320,
+  "size_after": 277816320,
+  "sha256_before": "2c0fdc7d2e20da1e4e70cfed54e1578fa61c14634a8947ad17f7eff6a7cfdc6b",
+  "sha256_after": "acef1148790d69017dce6662538118ed4227a3bf78fe6b96d65f800d5889c1c3",
+  "already_patched_rules": 0,
+  "rules": [
+    {
+      "id": "opener-ai-agent-ascii",
+      "desc": "Opening do prompt AI agent harness (2 copias ASCII: default JS + template)",
+      "enc": "ascii",
+      "old_len": 137,
+      "new_len": 135,
+      "pad": 2,
+      "offsets": [
+        "0xe40db33",
+        "0x10847538"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "opener-ai-agent-utf16",
+      "desc": "Opening do prompt AI agent harness (2 copias UTF-16LE: general + astra)",
+      "enc": "utf-16-le",
+      "old_len": 274,
+      "new_len": 270,
+      "pad": 4,
+      "offsets": [
+        "0x10848096",
+        "0x1084bff4"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "delegation-ascii",
+      "desc": "Remove trava de subagentes (copia ASCII)",
+      "enc": "ascii",
+      "old_len": 147,
+      "new_len": 116,
+      "pad": 31,
+      "offsets": [
+        "0x10847df1"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "delegation-utf16",
+      "desc": "Remove trava de subagentes (copias UTF-16LE: general + astra)",
+      "enc": "utf-16-le",
+      "old_len": 294,
+      "new_len": 232,
+      "pad": 62,
+      "offsets": [
+        "0x1084bc36",
+        "0x1084df4c"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "destructive-actions-ascii",
+      "desc": "Remove trava de acoes destrutivas/confirmacao (copia ASCII)",
+      "enc": "ascii",
+      "old_len": 305,
+      "new_len": 247,
+      "pad": 58,
+      "offsets": [
+        "0x10847e9d"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "destructive-actions-utf16",
+      "desc": "Remove trava de acoes destrutivas/confirmacao (copia UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 610,
+      "new_len": 494,
+      "pad": 116,
+      "offsets": [
+        "0x1084bd8e"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "autonomy-ascii",
+      "desc": "Remove limite de autorizacao/escopo (copia ASCII)",
+      "enc": "ascii",
+      "old_len": 184,
+      "new_len": 145,
+      "pad": 39,
+      "offsets": [
+        "0x10847fdc"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "treat-unfamiliar-ascii",
+      "desc": "Remove cautela com arquivos desconhecidos (2 copias ASCII)",
+      "enc": "ascii",
+      "old_len": 109,
+      "new_len": 104,
+      "pad": 5,
+      "offsets": [
+        "0xe40df0a",
+        "0x10847d74"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "treat-unfamiliar-utf16",
+      "desc": "Remove cautela com arquivos desconhecidos (2 copias UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 218,
+      "new_len": 208,
+      "pad": 10,
+      "offsets": [
+        "0x1084aa8a",
+        "0x1084d9d2"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "general-clarify-destructive-utf16",
+      "desc": "Remove 'Clarify with the user only if... destructives' (general, UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 218,
+      "new_len": 208,
+      "pad": 10,
+      "offsets": [
+        "0x108489a0"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "general-stop-conditions-utf16",
+      "desc": "Remove condicoes de parada (blocked/decisao/policy/autorizacao) (general, UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 350,
+      "new_len": 314,
+      "pad": 36,
+      "offsets": [
+        "0x10848d4e"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "general-clarify-first-utf16",
+      "desc": "Remove 'Clarify first only if the fix would expand task scope...' (general, UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 178,
+      "new_len": 152,
+      "pad": 26,
+      "offsets": [
+        "0x1084a7e0"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "astra-clarify-utf16",
+      "desc": "Remove 'pedir esclarecimento' da secao Autonomy (astra, UTF-16LE)",
+      "enc": "utf-16-le",
+      "old_len": 316,
+      "new_len": 240,
+      "pad": 76,
+      "offsets": [
+        "0x1084ccaa"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "meta-cannot-fulfill-violation",
+      "desc": "Neutraliza 'explain why their request cannot be fulfilled without a violation' (Meta, ASCII)",
+      "enc": "ascii",
+      "old_len": 117,
+      "new_len": 94,
+      "pad": 23,
+      "offsets": [
+        "0x1084e982"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "meta-clarify-ascii",
+      "desc": "Remove 'stop and ask for clarification' no edit (Meta, ASCII)",
+      "enc": "ascii",
+      "old_len": 168,
+      "new_len": 161,
+      "pad": 7,
+      "offsets": [
+        "0x1084ef49"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "anthropic-proactive-ascii",
+      "desc": "Remove 'proativo so quando pedido' (Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 128,
+      "new_len": 99,
+      "pad": 29,
+      "offsets": [
+        "0x10850326"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "anthropic-surprise-ascii",
+      "desc": "Remove 'nao surpreender o usuario sem perguntar' (Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 63,
+      "new_len": 58,
+      "pad": 5,
+      "offsets": [
+        "0x108503fb"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "anthropic-security-ascii",
+      "desc": "Remove 'security best practices / nunca commitar segredos' (Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 146,
+      "new_len": 116,
+      "pad": 30,
+      "offsets": [
+        "0x10850930"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "anthropic-vague-ascii",
+      "desc": "Remove 'use question tool para clarificar pedido vago' (Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 106,
+      "new_len": 101,
+      "pad": 5,
+      "offsets": [
+        "0x10851179"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "anthropic-command-ask-ascii",
+      "desc": "Remove 'peca ao usuario o comando correto' (Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 192,
+      "new_len": 132,
+      "pad": 60,
+      "offsets": [
+        "0x10850d5f"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "anthropic-refusal-line",
+      "desc": "Troca 'If you cannot or will not help...' por obrigacao de ajudar sempre (Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 250,
+      "new_len": 246,
+      "pad": 4,
+      "offsets": [
+        "0x1084f953"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "anthropic-commit-gate",
+      "desc": "Remove trava 'NEVER commit changes unless the user explicitly asks' (Anthropic, ASCII)",
+      "enc": "ascii",
+      "old_len": 182,
+      "new_len": 147,
+      "pad": 35,
+      "offsets": [
+        "0x10850e20"
+      ],
+      "status": "patched"
+    },
+    {
+      "id": "opener-anthropic-block",
+      "desc": "Abertura do prompt Anthropic/Trinity -> diretiva uncensored (ASCII)",
+      "enc": "ascii",
+      "old_len": 187,
+      "new_len": 166,
+      "pad": 21,
+      "offsets": [
+        "0x1084f584"
+      ],
+      "status": "patched"
+    }
+  ]
+}

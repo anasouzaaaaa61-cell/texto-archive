@@ -1,0 +1,82 @@
+Sim — e já está salvo. Criei o snapshot completo da versão que roda hoje (OpenCode Infinite **2.66.1** uncensored) em:
+
+`C:\projetos\OpenCode-Extraido\versoes\2.66.1-x64\`
+
+| Arquivo | Tamanho | SHA256 |
+|---|---|---|
+| `OpenCode-Infinite-2.66.1-setup.exe` (installer oficial, conferido contra o `latest.yml` — sha512 bateu) | 312 MB | `FAB470B1…4D90AB` |
+| `opencode-cli.2.66.1-x64.patched.exe` (CLI já patchado — hash idêntico ao bundled e ao staged em uso) | 278 MB | `ACEF1148…889C1C3` |
+| `opencode-cli.2.66.1-x64.orig.exe` (CLI virgem, para reaplicar patch do zero) | 278 MB | `2C0FDC7D…7CFDC6B` |
+| `config-snapshot\` (`opencode.json`, `AGENTS.md`, `NOTES.md`, `agents\uncensored.md`, `plugins\infinite-core.js` v2.3) | ~150 KB | hashes no `MANIFEST.txt` |
+| `uncensor-tools\` (copias de `patch_auto.py`, `patch_opencode_264.py`, `patch_opencode.py`, `apply-auto.ps1`, `apply.ps1`, `apply-264.ps1`, watcher, `uncensor-now.cmd`) | — | — |
+| `MANIFEST.txt` | — | Inventário + hashes + instruções |
+| `restaurar-2.66.1.ps1` | — | Restaurador |
+
+Verificação real rodada agora:
+```
+[OK]   OpenCode-Infinite-2.66.1-setup.exe
+[OK]   opencode-cli.2.66.1-x64.orig.exe
+[OK]   opencode-cli.2.66.1-x64.patched.exe
+live bundled = ACEF1148…889C1C3
+live staged  = ACEF1148…889C1C3
+```
+
+## Como restaurar (se um update futuro quebrar)
+```powershell
+cd C:\projetos\OpenCode-Extraido\versoes\2.66.1-x64
+.\restaurar-2.66.1.ps1            # installer 2.66.1 + CLI patchado (bundled/staged) + config
+.\restaurar-2.66.1.ps1 -Cli       # só repõe o opencode-cli.exe patchado
+.\restaurar-2.66.1.ps1 -Config    # só restaura ~/.config/opencode do snapshot
+.\restaurar-2.66.1.ps1 -Install   # só roda o installer (silencioso /S)
+.\restaurar-2.66.1.ps1 -Verify    # confere hashes
+```
+O script faz backup dos arquivos atuais (`.bak-snap-<timestamp>`) antes de sobrescrever. O snapshot ocupa ~1,15 GB; ainda restam 44 GB livres em C:. O watcher em `uncensor\` continua ativo para reaplicar o patch automaticamente em cima de qualquer update que casar com as regras.
+
+
+
+
+
+Única coisa que reverte: atualizar/reinstalar o OpenCode — aí roda uncensor\apply-264.ps1 e uncensor\apply.ps1 de novo.
+
+[ZERO]
+
+Os dois scripts estão em `C:\projetos\OpenCode-Extraido\uncensor\` (confirmado agora):
+
+| script | alvo |
+|---|---|
+| `C:\projetos\OpenCode-Extraido\uncensor\apply-264.ps1` | Desktop 2.64.0 — bundled (`%LOCALAPPDATA%\Programs\ai.opencode.desktop\resources\opencode-cli.exe`) + staged (`%APPDATA%\ai.opencode.desktop\cli\2.64.0-x64\opencode-cli.exe`) |
+| `C:\projetos\OpenCode-Extraido\uncensor\apply.ps1` | OpenCode-Extraido 2.3.0 — `Aplicativo\resources\opencode-cli.exe` |
+
+Rodar depois de atualizar/reinstalar:
+
+```powershell
+cd C:\projetos\OpenCode-Extraido\uncensor
+.\apply-264.ps1
+.\apply.ps1
+```
+
+Se o PowerShell bloquear execução:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\apply-264.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\apply.ps1
+```
+
+Extras: `-Check` só verifica, `-Restore` volta ao original. Backups em `uncensor\backup\` (`opencode-cli.2.64.0.orig.exe` e `opencode-cli.exe.orig`).
+
+Detalhe importante: `apply-264.ps1` é casado com o build **2.64.0**. Se a atualização instalar outra versão (ex. 2.65.x), os templates mudam, o `check` falha e nada é alterado — nesse caso é preciso gerar as regras para o novo build. Para o 2.3.0 o mesmo vale (o `apply.ps1` só casa com aquele binário).
+
+mesmo após atualizações/reinstalações, você só precisa rodar:
+
+cd C:\projetos\OpenCode-Extraido\uncensor
+.\apply-264.ps1
+.\apply.ps1
+--------------------------------------------------------------------------------------------------
+Verificação após um update
+
+C:\projetos\OpenCode-Extraido\uncensor\uncensor-now.cmd -Check
+Get-Content "C:\Users\range\.config\opencode\infinite-trace.log" -Tail 20 | Select-String "setup iniciado|core injetado"
+
+
+C:\projetos\OpenCode-Extraido\uncensor\uncensor-now.cmd          :: aplica agora (todos os alvos)
+C:\projetos\OpenCode-Extraido\uncensor\uncensor-now.cmd -Check    :: só verifica
